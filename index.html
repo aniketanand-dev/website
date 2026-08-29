@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        e-Eazy Solution — Smart Software, Made Simple
+    </title>
+
+    <meta name="description"
+        content="e-Eazy Solution builds modern software products. Meet My PG, a smart PG and hostel management platform.">
+
+    <meta name="theme-color" content="#060817">
+
+    <link rel="icon" href="assets/company-logo.png">
+
+    <style>
+        :root {
+
+            --bg: #060817;
+            --bg2: #0b1026;
+
+            --text: #f7f8ff;
+            --muted: #a9b0c8;
+
+            --line: rgba(255, 255, 255, 0.10);
+
+            --blue: #4f8cff;
+            --cyan: #18d8ff;
+            --purple: #8b5cf6;
+            --pink: #e44cff;
+
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Inter,
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: var(--text);
+
+            background: var(--bg);
+
+            line-height: 1.6;
+
+            overflow-x: hidden;
+
+        }
+
+
+        a {
+
+            color: inherit;
+
+            text-decoration: none;
+
+        }
+
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -10;
+
+            background:
+
+                radial-gradient(circle at 20% 10%,
+                    rgba(79, 140, 255, 0.10),
+                    transparent 25%),
+
+                radial-gradient(circle at 80% 20%,
+                    rgba(228, 76, 255, 0.08),
+                    transparent 25%);
+
+        }
+
+
+        .grid-background {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: -9;
+
+            background-image:
+
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px,
+                    transparent 1px),
+
+                linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.035) 1px,
+                    transparent 1px);
+
+            background-size: 70px 70px;
+
+            mask-image:
+                linear-gradient(to bottom,
+                    black,
+                    transparent 80%);
+
+        }
+
+
+        .orb {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: -8;
+
+            filter: blur(2px);
+
+        }
+
+
+        .orb-one {
+
+            width: 400px;
+
+            height: 400px;
+
+            left: -150px;
+
+            top: 20%;
+
+            background:
+                radial-gradient(circle,
+                    rgba(79, 140, 255, 0.25),
+                    transparent 70%);
+
+            animation:
+                floatingOrb 9s ease-in-out infinite;
+
+        }
+
+
+        .orb-two {
+
+            width: 450px;
+
+            height: 450px;
+
+            right: -160px;
+
+            top: 10%;
+
+            background:
+                radial-gradient(circle,
+                    rgba(228, 76, 255, 0.20),
+                    transparent 70%);
+
+            animation:
+                floatingOrb 11s ease-in-out infinite reverse;
+
+        }
+
+
+        @keyframes floatingOrb {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0) translateX(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-30px) translateX(20px);
+
+            }
+
+        }
+
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 18px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            width:
+                min(1120px,
+                    calc(100% - 30px));
+
+            z-index: 100;
+
+            padding: 12px 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border:
+                1px solid var(--line);
+
+            border-radius: 18px;
+
+            background:
+                rgba(6, 8, 23, 0.65);
+
+            backdrop-filter:
+                blur(20px);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.25);
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-weight: 800;
+
+            font-size: 17px;
+
+        }
+
+
+        .brand img {
+
+            width: 43px;
+
+            height: 43px;
+
+            object-fit: contain;
+
+            border-radius: 11px;
+
+            background: white;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 28px;
+
+            color: #b8c0d8;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-links a {
+
+            transition:
+                color 0.25s ease;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: white;
+
+        }
+
+
+        .nav-button {
+
+            padding:
+                10px 16px;
+
+            border-radius: 11px;
+
+            background: white;
+
+            color: #111426;
+
+            font-weight: 750;
+
+            font-size: 14px;
+
+            transition:
+                transform 0.25s ease;
+
+        }
+
+
+        .nav-button:hover {
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: grid;
+
+            place-items: center;
+
+            padding:
+                150px 20px 90px;
+
+        }
+
+
+        .hero-container {
+
+            width:
+                min(1120px,
+                    100%);
+
+            display: grid;
+
+            grid-template-columns:
+                1.05fr 0.95fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+        }
+
+
+        .eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding:
+                8px 13px;
+
+            border:
+                1px solid var(--line);
+
+            border-radius: 999px;
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+            color: #cbd2ea;
+
+            font-size: 13px;
+
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #49f1a6;
+
+            box-shadow:
+                0 0 16px #49f1a6;
+
+        }
+
+
+        .hero h1 {
+
+            margin:
+                22px 0;
+
+            font-size:
+                clamp(55px,
+                    8vw,
+                    105px);
+
+            line-height: 0.91;
+
+            letter-spacing:
+                -0.075em;
+
+        }
+
+
+        .gradient-text {
+
+            background:
+                linear-gradient(90deg,
+                    #ffffff,
+                    #bcd2ff,
+                    #6db5ff,
+                    #c27dff);
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            color: transparent;
+
+        }
+
+
+        .hero-description {
+
+            max-width: 650px;
+
+            color: var(--muted);
+
+            font-size: 19px;
+
+            line-height: 1.75;
+
+        }
+
+
+        .hero-actions {
+
+            display: flex;
+
+            gap: 13px;
+
+            flex-wrap: wrap;
+
+            margin-top: 30px;
+
+        }
+
+
+        .button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                14px 19px;
+
+            border-radius: 13px;
+
+            border:
+                1px solid var(--line);
+
+            font-weight: 750;
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+
+        }
+
+
+        .button:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.25);
+
+        }
+
+
+        .button-primary {
+
+            background: white;
+
+            color: #111426;
+
+        }
+
+
+        .button-secondary {
+
+            background:
+                rgba(255, 255, 255, 0.045);
+
+        }
+
+
+        /* =========================
+           HERO PRODUCT
+        ========================= */
+
+        .product-preview {
+
+            min-height: 500px;
+
+            position: relative;
+
+            display: grid;
+
+            place-items: center;
+
+            perspective: 1200px;
+
+        }
+
+
+        .preview-ring {
+
+            position: absolute;
+
+            width: 430px;
+
+            height: 430px;
+
+            border:
+                1px solid rgba(120, 160, 255, 0.22);
+
+            border-radius: 50%;
+
+            animation:
+                rotateRing 25s linear infinite;
+
+        }
+
+
+        .preview-ring::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 35px;
+
+            border:
+                1px solid rgba(228, 76, 255, 0.15);
+
+            border-radius: 50%;
+
+        }
+
+
+        .preview-ring::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 80px;
+
+            border:
+                1px solid rgba(24, 216, 255, 0.13);
+
+            border-radius: 50%;
+
+        }
+
+
+        @keyframes rotateRing {
+
+            from {
+
+                transform:
+                    rotate(0deg);
+
+            }
+
+            to {
+
+                transform:
+                    rotate(360deg);
+
+            }
+
+        }
+
+
+        .phone {
+
+            position: relative;
+
+            width: 255px;
+
+            padding: 8px;
+
+            border-radius: 34px;
+
+            background:
+                linear-gradient(145deg,
+                    #e9edff,
+                    #646cf0 45%,
+                    #14162f);
+
+            box-shadow:
+                0 40px 100px rgba(0, 0, 0, 0.55),
+
+                0 0 80px rgba(79, 140, 255, 0.18);
+
+            transform:
+                rotateY(-10deg) rotateX(4deg);
+
+            animation:
+                phoneFloat 6s ease-in-out infinite;
+
+            z-index: 3;
+
+        }
+
+
+        .phone img {
+
+            width: 100%;
+
+            display: block;
+
+            border-radius: 27px;
+
+        }
+
+
+        @keyframes phoneFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    rotateY(-10deg) rotateX(4deg) translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    rotateY(-6deg) rotateX(3deg) translateY(-18px);
+
+            }
+
+        }
+
+
+        .floating-card {
+
+            position: absolute;
+
+            padding:
+                11px 14px;
+
+            border:
+                1px solid var(--line);
+
+            border-radius: 14px;
+
+            background:
+                rgba(10, 14, 35, 0.75);
+
+            backdrop-filter:
+                blur(14px);
+
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.4);
+
+            font-size: 12px;
+
+            color: #dce3fb;
+
+            z-index: 5;
+
+        }
+
+
+        .floating-card strong {
+
+            display: block;
+
+            color: white;
+
+            font-size: 17px;
+
+        }
+
+
+        .card-one {
+
+            left: 0;
+
+            top: 18%;
+
+            animation:
+                floatingCard 5s ease-in-out infinite;
+
+        }
+
+
+        .card-two {
+
+            right: 0;
+
+            top: 55%;
+
+            animation:
+                floatingCard 6s ease-in-out infinite reverse;
+
+        }
+
+
+        .card-three {
+
+            left: 7%;
+
+            bottom: 12%;
+
+            animation:
+                floatingCard 7s ease-in-out infinite;
+
+        }
+
+
+        @keyframes floatingCard {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-16px);
+
+            }
+
+        }
+
+
+        /* =========================
+           COMMON SECTIONS
+        ========================= */
+
+        section {
+
+            padding:
+                110px 20px;
+
+        }
+
+
+        .container {
+
+            width:
+                min(1120px,
+                    100%);
+
+            margin: auto;
+
+        }
+
+
+        .section-heading {
+
+            max-width: 720px;
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .kicker {
+
+            color:
+                #78a7ff;
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+            letter-spacing:
+                0.18em;
+
+            text-transform:
+                uppercase;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size:
+                clamp(38px,
+                    5vw,
+                    66px);
+
+            line-height: 1.02;
+
+            letter-spacing:
+                -0.05em;
+
+            margin:
+                12px 0 18px;
+
+        }
+
+
+        .section-heading p {
+
+            color: var(--muted);
+
+            font-size: 18px;
+
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+
+        }
+
+
+        .stat {
+
+            padding: 30px;
+
+            border:
+                1px solid var(--line);
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(145deg,
+                    rgba(255, 255, 255, 0.06),
+                    rgba(255, 255, 255, 0.025));
+
+            transition:
+                transform 0.3s,
+                border-color 0.3s;
+
+        }
+
+
+        .stat:hover {
+
+            transform:
+                translateY(-7px);
+
+            border-color:
+                rgba(120, 160, 255, 0.35);
+
+        }
+
+
+        .stat strong {
+
+            font-size: 40px;
+
+        }
+
+
+        .stat span {
+
+            display: block;
+
+            margin-top: 5px;
+
+            color: var(--muted);
+
+        }
+
+
+        /* =========================
+           MY PG
+        ========================= */
+
+        .mypg-section {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(135deg,
+                    #0d1330,
+                    #080a1a 55%,
+                    #11102d);
+
+            border-top:
+                1px solid var(--line);
+
+            border-bottom:
+                1px solid var(--line);
+
+        }
+
+
+        .mypg-section::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+
+            height: 600px;
+
+            right: -250px;
+
+            top: -220px;
+
+            background:
+                radial-gradient(circle,
+                    rgba(139, 92, 246, 0.23),
+                    transparent 70%);
+
+        }
+
+
+        .mypg-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            gap: 70px;
+
+            align-items: center;
+
+        }
+
+
+        .mypg-logo {
+
+            width: 105px;
+
+            height: 105px;
+
+            border-radius: 27px;
+
+            box-shadow:
+                0 20px 60px rgba(85, 74, 240, 0.35);
+
+        }
+
+
+        .mypg-description {
+
+            color: var(--muted);
+
+            font-size: 18px;
+
+        }
+
+
+        .feature-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 30px;
+
+        }
+
+
+        .feature {
+
+            padding: 18px;
+
+            border:
+                1px solid var(--line);
+
+            border-radius: 15px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+        }
+
+
+        .feature strong {
+
+            display: block;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .feature span {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================
+           PHONE STACK
+        ========================= */
+
+        .phone-stack {
+
+            position: relative;
+
+            height: 610px;
+
+        }
+
+
+        .stack-phone {
+
+            position: absolute;
+
+            width: 225px;
+
+            padding: 7px;
+
+            background:
+                #151a37;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.16);
+
+            border-radius: 27px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.45);
+
+            transition:
+                0.5s;
+
+        }
+
+
+        .stack-phone img {
+
+            width: 100%;
+
+            display: block;
+
+            border-radius: 21px;
+
+        }
+
+
+        .stack-one {
+
+            left: 0;
+
+            top: 70px;
+
+            transform:
+                rotate(-9deg);
+
+            z-index: 1;
+
+        }
+
+
+        .stack-two {
+
+            left: 28%;
+
+            top: 0;
+
+            transform:
+                rotate(1deg);
+
+            z-index: 3;
+
+        }
+
+
+        .stack-three {
+
+            right: 0;
+
+            top: 90px;
+
+            transform:
+                rotate(9deg);
+
+            z-index: 2;
+
+        }
+
+
+        .stack-phone:hover {
+
+            transform:
+                translateY(-18px) rotate(0deg) scale(1.03);
+
+            z-index: 8;
+
+        }
+
+
+        /* =========================
+           SCREENSHOTS
+        ========================= */
+
+        .showcase {
+
+            background:
+                #070918;
+
+        }
+
+
+        .gallery {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+        }
+
+
+        .gallery figure {
+
+            margin: 0;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            border:
+                1px solid var(--line);
+
+            background:
+                #101426;
+
+        }
+
+
+        .gallery img {
+
+            width: 100%;
+
+            display: block;
+
+            transition:
+                transform 0.6s;
+
+        }
+
+
+        .gallery figure:hover img {
+
+            transform:
+                scale(1.05);
+
+        }
+
+
+        .gallery figcaption {
+
+            position: absolute;
+
+            left: 12px;
+
+            bottom: 12px;
+
+            padding:
+                8px 10px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(5, 7, 18, 0.75);
+
+            backdrop-filter:
+                blur(10px);
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+
+            padding-bottom:
+                130px;
+
+        }
+
+
+        .cta-box {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding:
+                75px 45px;
+
+            border:
+                1px solid rgba(130, 150, 255, 0.2);
+
+            border-radius: 30px;
+
+            text-align: center;
+
+            background:
+
+                radial-gradient(circle at 20% 0%,
+                    rgba(79, 140, 255, 0.20),
+                    transparent 35%),
+
+                radial-gradient(circle at 90% 80%,
+                    rgba(228, 76, 255, 0.18),
+                    transparent 35%),
+
+                #0c1025;
+
+        }
+
+
+        .cta-box h2 {
+
+            max-width: 750px;
+
+            margin:
+                0 auto 15px;
+
+            font-size:
+                clamp(40px,
+                    5vw,
+                    65px);
+
+            line-height: 1;
+
+        }
+
+
+        .cta-box p {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            color: var(--muted);
+
+            font-size: 18px;
+
+        }
+
+
+        .cta-actions {
+
+            justify-content: center;
+
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            border-top:
+                1px solid var(--line);
+
+            padding:
+                35px 20px;
+
+            color: #8991ab;
+
+        }
+
+
+        .footer-container {
+
+            width:
+                min(1120px,
+                    100%);
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+        .footer-brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: white;
+
+            font-weight: 800;
+
+        }
+
+
+        .footer-brand img {
+
+            width: 36px;
+
+            height: 36px;
+
+            object-fit: contain;
+
+            border-radius: 8px;
+
+            background: white;
+
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            gap: 20px;
+
+        }
+
+
+        .footer-links a:hover {
+
+            color: white;
+
+        }
+
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================= */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+
+        }
+
+
+        .reveal.visible {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .nav-links,
+            .nav-button {
+
+                display: none;
+
+            }
+
+
+            .hero-container,
+            .mypg-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+
+            }
+
+
+            .hero {
+
+                text-align: center;
+
+            }
+
+
+            .hero-description {
+
+                margin:
+                    0 auto;
+
+            }
+
+
+            .hero-actions {
+
+                justify-content:
+                    center;
+
+            }
+
+
+            .stats {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .product-preview {
+
+                min-height: 460px;
+
+            }
+
+
+            .phone-stack {
+
+                height: 520px;
+
+            }
+
+
+            .stack-phone {
+
+                width: 190px;
+
+            }
+
+
+            .gallery {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+
+            .footer-container {
+
+                flex-direction:
+                    column;
+
+                text-align:
+                    center;
+
+            }
+
+        }
+
+
+        @media (max-width: 520px) {
+
+            section {
+
+                padding:
+                    80px 16px;
+
+            }
+
+
+            .hero {
+
+                padding:
+                    140px 16px 80px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 58px;
+
+            }
+
+
+            .hero-description {
+
+                font-size: 17px;
+
+            }
+
+
+            .preview-ring {
+
+                width: 300px;
+
+                height: 300px;
+
+            }
+
+
+            .phone {
+
+                width: 205px;
+
+            }
+
+
+            .floating-card {
+
+                font-size: 10px;
+
+            }
+
+
+            .floating-card strong {
+
+                font-size: 14px;
+
+            }
+
+
+            .feature-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .phone-stack {
+
+                height: 430px;
+
+            }
+
+
+            .stack-phone {
+
+                width: 145px;
+
+            }
+
+
+            .gallery {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .cta-box {
+
+                padding:
+                    50px 22px;
+
+            }
+
+
+            .footer-links {
+
+                flex-wrap: wrap;
+
+                justify-content:
+                    center;
+
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="grid-background"></div>
+
+    <div class="orb orb-one"></div>
+
+    <div class="orb orb-two"></div>
+
+
+    <!-- =========================
+     NAVBAR
+========================= -->
+
+    <nav class="navbar">
+
+        <a href="#" class="brand">
+
+            <img src="assets/company-logo.png" alt="e-Eazy Solution Logo">
+
+            <span>
+                e-Eazy Solution
+            </span>
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#mypg">
+                My PG
+            </a>
+
+            <a href="#screenshots">
+                Screenshots
+            </a>
+
+            <a href="privacy-policy.html">
+                Privacy
+            </a>
+
+        </div>
+
+
+        <a href="#mypg" class="nav-button">
+            Explore My PG →
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+     HERO
+========================= -->
+
+    <header class="hero">
+
+        <div class="hero-container">
+
+
+            <div class="reveal">
+
+                <div class="eyebrow">
+
+                    <span class="status-dot"></span>
+
+                    Building useful software
+                    for real businesses
+
+                </div>
+
+
+                <h1>
+
+                    Make business
+
+                    <br>
+
+                    <span class="gradient-text">
+                        feel easy.
+                    </span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    e-Eazy Solution creates modern,
+                    practical software that removes
+                    everyday complexity.
+
+                    Our first product,
+                    <strong>My PG</strong>,
+                    turns PG and hostel operations
+                    into one simple digital workflow.
+
+                </p>
+
+
+                <div class="hero-actions">
+
+                    <a href="#mypg" class="button button-primary">
+                        Discover My PG ↗
+                    </a>
+
+
+                    <a href="#about" class="button button-secondary">
+                        Our approach ↓
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT PREVIEW -->
+
+            <div class="product-preview reveal">
+
+                <div class="preview-ring"></div>
+
+
+                <div class="floating-card card-one">
+
+                    PROPERTY MANAGEMENT
+
+                    <strong>
+                        All in one
+                    </strong>
+
+                </div>
+
+
+                <div class="floating-card card-two">
+
+                    VACANCY
+
+                    <strong>
+                        77% Free
+                    </strong>
+
+                </div>
+
+
+                <div class="floating-card card-three">
+
+                    COLLECTIONS
+
+                    <strong>
+                        ₹27,709
+                    </strong>
+
+                </div>
+
+
+                <div class="phone">
+
+                    <img src="assets/dashboard.png" alt="My PG Dashboard">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+     ABOUT
+========================= -->
+
+    <section id="about">
+
+        <div class="container">
+
+
+            <div class="section-heading reveal">
+
+                <div class="kicker">
+                    Why e-Eazy
+                </div>
+
+
+                <h2>
+                    Software should remove work,
+                    not create more of it.
+                </h2>
+
+
+                <p>
+
+                    We focus on clean interfaces,
+                    useful automation and products
+                    that solve specific operational
+                    problems without unnecessary
+                    complexity.
+
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+
+                <div class="stat reveal">
+
+                    <strong>
+                        01
+                    </strong>
+
+                    <span>
+                        Simple product thinking
+                    </span>
+
+                </div>
+
+
+                <div class="stat reveal">
+
+                    <strong>
+                        02
+                    </strong>
+
+                    <span>
+                        Business-first workflows
+                    </span>
+
+                </div>
+
+
+                <div class="stat reveal">
+
+                    <strong>
+                        03
+                    </strong>
+
+                    <span>
+                        Modern scalable technology
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     MY PG
+========================= -->
+
+    <section id="mypg" class="mypg-section">
+
+        <div class="container mypg-grid">
+
+
+            <div class="reveal">
+
+
+                <img src="assets/mypg-icon.png" alt="My PG Application" class="mypg-logo">
+
+
+                <div class="kicker" style="margin-top:28px">
+                    Our product
+                </div>
+
+
+                <h2>
+
+                    Meet
+
+                    <span class="gradient-text">
+                        My PG.
+                    </span>
+
+                </h2>
+
+
+                <p class="mypg-description">
+
+                    A smart PG & hostel management
+                    application for managing guests,
+                    rooms, beds, payments, receipts
+                    and expenses from one place.
+
+                </p>
+
+
+                <div class="feature-grid">
+
+
+                    <div class="feature">
+
+                        <strong>
+                            Guests
+                        </strong>
+
+                        <span>
+                            Guest records and occupancy
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <strong>
+                            Rooms & Beds
+                        </strong>
+
+                        <span>
+                            Building and bed visibility
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <strong>
+                            Payments
+                        </strong>
+
+                        <span>
+                            Dues, invoices and collections
+                        </span>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <strong>
+                            Expenses
+                        </strong>
+
+                        <span>
+                            Categories and expense tracking
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="hero-actions">
+
+                    <a href="#screenshots" class="button button-primary">
+                        See the app →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCREEN STACK -->
+
+            <div class="phone-stack reveal">
+
+
+                <div class="stack-phone stack-one">
+
+                    <img src="assets/login.png" alt="My PG Login">
+
+                </div>
+
+
+                <div class="stack-phone stack-two">
+
+                    <img src="assets/dashboard.png" alt="My PG Dashboard">
+
+                </div>
+
+
+                <div class="stack-phone stack-three">
+
+                    <img src="assets/vacancy.jpeg" alt="My PG vacancy">
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     SCREENSHOTS
+========================= -->
+
+    <section id="screenshots" class="showcase">
+
+        <div class="container">
+
+
+            <div class="section-heading reveal">
+
+                <div class="kicker">
+                    Product showcase
+                </div>
+
+
+                <h2>
+                    Designed to be understood
+                    at a glance.
+                </h2>
+
+
+                <p>
+                    Real screens from the My PG application.
+                </p>
+
+            </div>
+
+
+            <div class="gallery">
+
+
+                <figure class="reveal">
+
+                    <img src="assets/dashboard.png" alt="My PG Dashboard">
+
+                    <figcaption>
+                        Dashboard
+                    </figcaption>
+
+                </figure>
+
+
+                <figure class="reveal">
+
+                    <img src="assets/home.png" alt="My PG Home">
+
+                    <figcaption>
+                        Home
+                    </figcaption>
+
+                </figure>
+
+
+                <figure class="reveal">
+
+                    <img src="assets/login.png" alt="My PG Login">
+
+                    <figcaption>
+                        Secure Sign In
+                    </figcaption>
+
+                </figure>
+
+
+                <figure class="reveal">
+
+                    <img src="assets/receipts.jpeg" alt="My PG Receipts">
+
+                    <figcaption>
+                        Receipts & Payments
+                    </figcaption>
+
+                </figure>
+
+
+                <figure class="reveal">
+
+                    <img src="assets/expenses.jpeg" alt="My PG Expenses">
+
+                    <figcaption>
+                        Expense Management
+                    </figcaption>
+
+                </figure>
+
+
+                <figure class="reveal">
+
+                    <img src="assets/vacancy.jpeg" alt="My PG Vacancy">
+
+                    <figcaption>
+                        Vacancy Map
+                    </figcaption>
+
+                </figure>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     CTA
+========================= -->
+
+    <section class="cta">
+
+        <div class="container">
+
+
+            <div class="cta-box reveal">
+
+
+                <div class="kicker">
+                    e-Eazy Solution
+                </div>
+
+
+                <h2>
+                    Less chaos.
+                    More control.
+                </h2>
+
+
+                <p>
+
+                    We build focused digital products
+                    that make everyday business
+                    operations easier to manage.
+
+                </p>
+
+
+                <div class="hero-actions cta-actions">
+
+                    <a href="#mypg" class="button button-primary">
+                        Explore My PG ↗
+                    </a>
+
+
+                    <a href="privacy-policy.html" class="button button-secondary">
+                        Privacy Policy
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+     FOOTER
+========================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+
+            <div class="footer-brand">
+
+                <img src="assets/company-logo.png" alt="e-Eazy Solution">
+
+                <span>
+                    e-Eazy Solution
+                </span>
+
+            </div>
+
+
+            <div>
+
+                © 2026 e-Eazy Solution.
+                All rights reserved.
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="#mypg">
+                    My PG
+                </a>
+
+                <a href="privacy-policy.html">
+                    Privacy Policy
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+     ANIMATION SCRIPT
+========================= -->
+
+    <script>
+
+        const observer =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(
+                        (entry) => {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        document
+            .querySelectorAll(".reveal")
+            .forEach(
+                (element) => {
+
+                    observer.observe(element);
+
+                }
+            );
+
+    </script>
+
+
+</body>
+
+</html>
